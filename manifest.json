@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "QuickWrite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "聚焦输入框后按快捷键，把剪贴板内容写入其中，绕过网页对粘贴的限制。",
   "permissions": ["clipboardRead", "offscreen", "scripting", "storage"],
   "host_permissions": ["<all_urls>"],
@@ -20,8 +20,8 @@
   "commands": {
     "fill-focused": {
       "suggested_key": {
-        "default": "Ctrl+O",
-        "mac": "MacCtrl+O"
+        "default": "Alt+V",
+        "mac": "Alt+V"
       },
       "description": "将剪贴板内容写入当前输入框"
     }
