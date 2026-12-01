@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1f2329;
+      --muted: #666d79;
+      --line: #e5e7eb;
+      --card: #f5f6f8;
+      --accent: #3d5be8;
+      --accent-hover: #314dcf;
+      --accent-text: #3b57e0;
+      --accent-soft: #e4e8f8;
+      --accent-fg: #ffffff;
+      --ring: rgba(59, 87, 224, 0.25);
+      --gitee: #c71d23;
+      --gitee-soft: rgba(199, 29, 35, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1c1c1e;
+        --fg: #f2f3f5;
+        --muted: #9aa0a6;
+        --line: #34373d;
+        --card: #26272b;
+        --accent: #4a67f0;
+        --accent-hover: #3d58d8;
+        --accent-text: #93a7ff;
+        --accent-soft: #2f344d;
+        --ring: rgba(147, 167, 255, 0.3);
+        --gitee: #ff7a80;
+        --gitee-soft: rgba(255, 122, 128, 0.14);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .header-text {
+      min-width: 0;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      flex: none;
+      margin-top: -4px;
+      color: var(--muted);
+      border-radius: 8px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .repo-link:hover {
+      color: var(--gitee);
+      background: var(--gitee-soft);
+    }
+
+    .repo-link:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+
+    .repo-link svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .desc {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      text-wrap: balance;
+    }
+
+    .card {
+      margin-bottom: 12px;
+      padding: 12px;
+      background: var(--card);
+      border-radius: 12px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .row + .row {
+      margin-top: 8px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      font: 12px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace;
+      color: var(--fg);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
+    }
+
+    .link-btn {
+      margin: -4px -8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      color: var(--accent-text);
+      background: none;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .link-btn:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 8px;
+    }
+
+    .steps p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-radius: 50%;
+    }
+
+    textarea {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 12px;
+      font: inherit;
+      color: var(--fg);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea::placeholder {
+      color: var(--muted);
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--ring);
+    }
+
+    .save-row {
+      margin-top: 8px;
+    }
+
+    .status {
+      color: var(--accent-text);
+      font-size: 12px;
+    }
+
+    .primary {
+      padding: 8px 16px;
+      font: inherit;
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--accent-fg);
+      background: var(--accent);
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .primary:active {
+      transform: translateY(1px);
+    }
+
+    .primary:focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-btn,
+      .repo-link,
+      textarea,
+      .primary {
+        transition: none;
+      }
+    }
+
+    .footnote {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      text-wrap: balance;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-text">
+      <h1>QuickWrite</h1>
+      <p class="desc">聚焦输入框后按快捷键，写入剪贴板内容。网页限制粘贴也能用。</p>
+    </div>
+    <a class="repo-link" href="https://gitee.com/n008/quick-write" target="_blank" rel="noopener noreferrer" aria-label="在 Gitee 查看 QuickWrite 源码" title="Gitee 仓库">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.15a.592.592 0 0 1-.592-.592v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z"/></svg>
+    </a>
+  </header>
+
+  <section class="card">
+    <div class="row">
+      <span class="label">当前快捷键</span>
+      <kbd id="shortcut">未设置</kbd>
+    </div>
+    <div class="row">
+      <span class="label">可自定义</span>
+      <button id="change-shortcut" class="link-btn">修改快捷键</button>
+    </div>
+  </section>
+
+  <section class="card steps">
+    <p><span class="step">1</span>复制要写入的内容</p>
+    <p><span class="step">2</span>点击目标输入框</p>
+    <p><span class="step">3</span>按下快捷键</p>
+  </section>
+
+  <section class="card">
+    <label class="label" for="preset">备用文本（剪贴板读不到时使用）</label>
+    <textarea id="preset" rows="3" placeholder="可留空"></textarea>
+    <div class="row save-row">
+      <span id="status" class="status"></span>
+      <button id="save" class="primary">保存</button>
+    </div>
+  </section>
+
+  <p class="footnote">浏览器内置页面（如 chrome://、扩展商店）无法使用。</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

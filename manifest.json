@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "QuickWrite",
+  "version": "1.0.0",
+  "description": "聚焦输入框后按快捷键，把剪贴板内容写入其中，绕过网页对粘贴的限制。",
+  "permissions": ["clipboardRead", "offscreen", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "commands": {
+    "fill-focused": {
+      "suggested_key": {
+        "default": "Ctrl+O",
+        "mac": "MacCtrl+O"
+      },
+      "description": "将剪贴板内容写入当前输入框"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QuickWrite"
+  }
+}
